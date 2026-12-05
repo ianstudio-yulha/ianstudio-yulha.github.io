@@ -130,6 +130,20 @@ def build_checks(idx):
     else:
         check(LOCAL, "consent.html 존재", False)
 
+    # ---------- 이벤트: 가족촬영(무료) ----------
+    check(BOTH, "홈 배너 FAMILY 칩", 'FAMILY · 예식 전' in idx and '가족촬영 무료' in idx)
+    rev = read("review.html")
+    if rev:
+        check(BOTH, "이벤트페이지 가족촬영 카드", 'FAMILY' in rev and '가족촬영 무료' in rev)
+        check(BOTH, "가족촬영 조건 표기", '원본 제공' in rev and '온라인 게시 동의' in rev)
+        check(BOTH, "이벤트 순서 BUDDY→FAMILY→REVIEW",
+              rev.index('BUDDY') < rev.index('FAMILY') < rev.index('REVIEW'))
+        check(BOTH, "가족촬영 기간 표기", '예식 전날' in rev and '예약일' in rev)
+    else:
+        check(LOCAL, "review.html 존재", False)
+    if con:
+        check(BOTH, "예약카드 가족촬영 안내", '가족촬영 무료' in con)
+
     # ---------- 웹앱(frame) ----------
     fr = read("frame.html")
     if fr:
@@ -145,6 +159,7 @@ def build_live_checks(live):
         return
     check(LIVE, "리뷰이벤트 없음", 'class="event"' not in live)
     check(LIVE, "준비사항 없음", "촬영 전 준비사항" not in live)
+    check(LIVE, "라이브 배너 가족촬영", "가족촬영 무료" in live and "FAMILY" in live)
     check(LIVE, "가족사진 스페셜 없음", "인당 2만원" not in live)
     check(LIVE, "예약 QR 섹션", 'id="reserve"' in live)
     check(LIVE, "헤더 CTA → #reserve", 'href="#reserve" class="cta"' in live)
