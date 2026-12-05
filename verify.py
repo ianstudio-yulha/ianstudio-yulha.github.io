@@ -143,6 +143,8 @@ def build_checks(idx):
         check(LOCAL, "review.html 존재", False)
     if con:
         check(BOTH, "예약카드 가족촬영 안내", '가족촬영 무료' in con)
+        check(BOTH, "예약카드 가족촬영 신청 체크박스", 'id="c_family"' in con)
+        check(BOTH, "체크 시 메모 자동 포함", "famChk" in con and "'가족촬영 신청'" in con)
 
     # ---------- 웹앱(frame) ----------
     fr = read("frame.html")
