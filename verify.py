@@ -135,8 +135,8 @@ def build_checks(idx):
     rev = read("review.html")
     if rev:
         check(BOTH, "이벤트페이지 가족촬영 카드", 'FAMILY' in rev and '가족촬영 무료' in rev)
-        check(BOTH, "가족촬영 촬영 전제조건(원본·수정본 온라인 게시 동의)",
-              '촬영 전제 조건' in rev and '원본·수정본' in rev and '온라인 게시' in rev)
+        check(BOTH, "가족촬영 촬영 조건(온라인 게시 동의) 표기",
+              '촬영 조건' in rev and '온라인 게시' in rev and '원본 파일' in rev)
         check(BOTH, "가족촬영 보너스(탁상용 액자) 표기", '탁상용 액자' in rev and '후기' in rev)
         check(BOTH, "이벤트 순서 BUDDY→FAMILY→REVIEW",
               rev.index('BUDDY') < rev.index('FAMILY') < rev.index('REVIEW'))
