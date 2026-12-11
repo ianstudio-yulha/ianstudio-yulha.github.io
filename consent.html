@@ -472,7 +472,7 @@ G('consentForm').addEventListener('submit', async (e) => {
     clearTimeout(timer);
     btn.disabled = false; btn.textContent = '예약 카드 제출하기';
     alert(err && err.name === 'AbortError'
-      ? '전송이 확인되지 않았어요 (연결이 느립니다).\n잠시 후 다시 [예약 카드 제출하기]를 눌러주세요.\n계속 안 되면 010-5767-0195로 연락 주세요.'
+      ? '전송이 느려서 확인하지 못했어요.\n실제로는 저장되었을 수 있으니, 잠시 후 구글 시트를 먼저 확인해 주세요.\n(중복 등록 방지를 위해 확인 후 다시 제출해 주세요)\n급하면 010-5767-0195로 연락 주세요.'
       : '제출 중 문제가 생겼어요. 잠시 후 다시 시도해 주세요.');
   }
 });
