@@ -446,15 +446,34 @@ G('consentForm').addEventListener('submit', async (e) => {
     referrer: referrer ? (referrer + (referrerPhone ? ' ' + referrerPhone : '')) : '',
     venue: outcallOn ? (oc.venue + (oc.venueAddr ? ' · ' + oc.venueAddr : '')) : ''
   };
+  // 전송이 끝나지 않으면 15초 뒤 자동 중단 (멈춘 채로 '제출 중...' 방지)
+  const ctrl = new AbortController();
+  let timer;
+  const timeoutPromise = new Promise((_, reject) => {
+    timer = setTimeout(() => {
+      try { ctrl.abort(); } catch(e) {}
+      reject(Object.assign(new Error('timeout'), { name: 'AbortError' }));
+    }, 15000);
+  });
   try{
-    await fetch(SCRIPT_URL, { method:'POST', mode:'no-cors',
-      headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(data) });
+    // fetch가 응답을 안 줘도 15초 뒤 반드시 빠져나오게 (Promise.race)
+    await Promise.race([
+      fetch(SCRIPT_URL, { method:'POST', mode:'no-cors',
+        headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(data),
+        signal: ctrl.signal }),
+      timeoutPromise
+    ]);
+    clearTimeout(timer);
     G('formArea').style.display='none';
     G('doneArea').style.display='block';
     window.scrollTo(0,0);
+    btn.disabled = false; btn.textContent = '예약 카드 제출하기';   // 다시 제출할 수 있게 복구
   }catch(err){
-    alert('제출 중 문제가 생겼어요. 잠시 후 다시 시도해 주세요.');
+    clearTimeout(timer);
     btn.disabled = false; btn.textContent = '예약 카드 제출하기';
+    alert(err && err.name === 'AbortError'
+      ? '전송이 확인되지 않았어요 (연결이 느립니다).\n잠시 후 다시 [예약 카드 제출하기]를 눌러주세요.\n계속 안 되면 010-5767-0195로 연락 주세요.'
+      : '제출 중 문제가 생겼어요. 잠시 후 다시 시도해 주세요.');
   }
 });
 
@@ -489,7 +508,13 @@ G('saveBtn').addEventListener('click', async () => {
   }
 });
 function closeImg(){ G('imgModal').classList.remove('show'); }
-G('backBtn').addEventListener('click', ()=>{ G('doneArea').style.display='none'; G('formArea').style.display='block'; window.scrollTo(0,0); });
+G('backBtn').addEventListener('click', ()=>{
+  G('doneArea').style.display='none';
+  G('formArea').style.display='block';
+  const sb = G('submitBtn'); sb.disabled = false; sb.textContent = '예약 카드 제출하기';
+  const sv = G('saveBtn'); sv.disabled = false; sv.textContent = '📄 계약서 이미지로 저장';
+  window.scrollTo(0,0);
+});
 </script>
 </body>
 </html>
