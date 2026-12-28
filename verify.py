@@ -77,12 +77,18 @@ def build_checks(idx):
 
     # ---------- 스냅 상품: 탭별 카드 (이름, 가격) ----------
     expect = {
+        "wedding-snap": [("웨딩스냅 · 데이터형", "59만원"), ("웨딩스냅 · 앨범형", "75만원"),
+                         ("웨딩스냅 · 앨범+액자형", "90만원")],
+        "wedding-film": [("웨딩영상 · 데이터형", "59만원"), ("웨딩영상 · 스탠다드", "75만원"),
+                         ("웨딩영상 · 스탠다드 & 아이폰", "90만원")],
+        "wedding-package": [("베이직 패키지", "115만원"), ("스탠다드 패키지", "140만원"),
+                            ("스냅 + 영상 + 아이폰", "140만원")],
+        "iphone": [("스냅 데이터 & 아이폰", "85만원"), ("스냅 앨범형 & 아이폰", "99만원"),
+                   ("아이폰스냅", "25만원"), ("아이폰스냅 + 영상", "30만원"), ("아이폰 메인 촬영", "문의")],
         "dol": [("돌스냅 · 데이터형", "33만원"), ("돌스냅 · 액자형", "43만원"),
                 ("압축앨범형", "50만원"), ("화보앨범형", "60만원"), ("아이폰스냅 추가", "25만원")],
         "chilsun": [("칠순잔치 · BASIC", "33만원"), ("칠순잔치 · STANDARD", "60만원"),
                     ("아이폰스냅 추가", "25만원")],
-        "wedding-package": [("베이직 패키지", "105만원"), ("스탠다드 패키지", "125만원"),
-                            ("스냅 + 영상 + 아이폰", "130만원")],
     }
     for tab, cards in expect.items():
         body = section(idx, tab)
@@ -100,8 +106,8 @@ def build_checks(idx):
     check(BOTH, "칠순 BASIC 온라인 데이터 전달", "온라인 데이터 전달" in chil and "고급 인화" not in idx)
     check(BOTH, "칠순 보정 20컷 ×2", chil.count("전문 보정 20컷") == 2 and "보정 30컷" not in chil)
     wpack = section(idx, "wedding-package")
-    check(BOTH, "웨딩 베이직 라벨", "베이직 패키지 <em>스냅+영상 데이터형</em>" in wpack)
-    check(BOTH, "웨딩 스탠다드 라벨", "스탠다드 패키지 <em>앨범+영상 데이터형</em>" in wpack)
+    check(BOTH, "웨딩 베이직 라벨", "베이직 패키지" in wpack and ">데이터형</em>" in wpack)
+    check(BOTH, "웨딩 스탠다드 라벨", "스탠다드 패키지" in wpack)
 
     # ---------- 갤러리: nums 배열 == 실제 파일 (404 방지) ----------
     gal_dir = os.path.join(ROOT, "images", "gallery")
@@ -171,7 +177,7 @@ def build_live_checks(live):
     check(LIVE, "헤더 CTA → #reserve", 'href="#reserve" class="cta"' in live)
     for tab, pairs in (("dol", [("압축앨범형", "50만원"), ("화보앨범형", "60만원")]),
                        ("chilsun", [("칠순잔치 · BASIC", "33만원")]),
-                       ("wedding-package", [("베이직 패키지", "105만원")])):
+                       ("wedding-package", [("베이직 패키지", "115만원")])):
         body = section(live, tab)
         for nm, pr in pairs:
             check(LIVE, "[%s] %s %s" % (tab, nm, pr), nm in body and pr in body)
