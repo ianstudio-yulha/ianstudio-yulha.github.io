@@ -40,9 +40,42 @@
   footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--mut)}
   @media (max-width:430px){.grid{grid-template-columns:1fr 1fr} h1{font-size:22px}}
 </style>
+<style>
+  #gate{position:fixed;inset:0;background:#fbf7f0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+        padding:24px;text-align:center;z-index:99}
+  #gate h1{font-size:20px;margin:0 0 8px;color:#241d18}
+  #gate p{font-size:13.5px;color:#6f6457;margin:0 0 16px}
+  #gate input{font-size:22px;letter-spacing:.3em;text-align:center;width:180px;padding:12px;border:1px solid #e0d3bf;
+        border-radius:12px;background:#fff;color:#241d18}
+  #gate button{margin-top:12px;padding:12px 22px;border:0;border-radius:12px;background:#7a2824;color:#fff;font-size:15px;font-weight:700}
+  #gerr{color:#b3261e;font-size:13px;height:18px;margin-top:10px}
+</style>
 </head>
 <body>
-<div class="wrap">
+<div id="gate">
+  <h1>🔒 비공개 정리본</h1>
+  <p>코드를 입력하면 열려요</p>
+  <input id="code" type="tel" inputmode="numeric" maxlength="4" placeholder="••••">
+  <button onclick="openDoc()">열기</button>
+  <p id="gerr"></p>
+</div>
+
+<script>
+  var KEY='kgy2027', CODE='0510';
+  function openDoc(){
+    var v=(document.getElementById('code').value||'').trim();
+    if(v===CODE){ try{localStorage.setItem(KEY,CODE)}catch(e){} document.getElementById('gate').style.display='none';
+                  document.querySelector('.wrap').style.display='block'; }
+    else { document.getElementById('gerr').textContent='코드가 맞지 않아요'; }
+  }
+  (function(){
+    try{ if(localStorage.getItem(KEY)===CODE){ document.getElementById('gate').style.display='none';
+         document.querySelector('.wrap').style.display='block'; } }catch(e){}
+    document.getElementById('code').addEventListener('keydown',function(e){ if(e.key==='Enter') openDoc(); });
+  })();
+</script>
+
+<div class="wrap" style="display:none">
 
 <header>
   <p class="kick">2027학년도 정시 · 지원 전략</p>
