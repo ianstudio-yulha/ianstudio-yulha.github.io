@@ -187,8 +187,6 @@
         </div>
         <label class="fl">예식장소<span class="req">*</span></label>
         <input type="text" id="venue" placeholder="예: ○○웨딩홀 3층 그랜드홀">
-        <label class="fl">예식장 주소 <span style="color:#c4bcb1;font-size:11px">(선택)</span></label>
-        <input type="text" id="venueAddr" placeholder="예: 김해시 ○○로 123" style="margin-bottom:0">
       </div>
 
       <div class="card">
@@ -402,7 +400,7 @@ G('consentForm').addEventListener('submit', async (e) => {
     groomName: G('groomName').value.trim(), groomPhone: G('groomPhone').value.trim(),
     brideName: G('brideName').value.trim(), bridePhone: G('bridePhone').value.trim(),
     wedDate: G('wedDate').value, wedTime: G('wedTime').value,
-    venue: G('venue').value.trim(), venueAddr: G('venueAddr').value.trim()
+    venue: G('venue').value.trim()
   };
   if(outcallOn){
     if(!oc.groomName || !oc.groomPhone){ alert('신랑 이름과 연락처를 적어주세요.'); return; }
@@ -429,7 +427,7 @@ G('consentForm').addEventListener('submit', async (e) => {
       '신랑: <b>' + oc.groomName + '</b> · ' + oc.groomPhone + '<br>' +
       '신부: <b>' + oc.brideName + '</b> · ' + oc.bridePhone + '<br>' +
       '예식 일시: ' + oc.wedDate + ' ' + oc.wedTime + '<br>' +
-      '예식장소: ' + oc.venue + (oc.venueAddr ? '<br>주소: ' + oc.venueAddr : '');
+      '예식장소: ' + oc.venue;
   } else { G('pOutcallBlock').style.display = 'none'; }
   if(memo){ G('pMemoBlock').style.display='block'; G('pMemo').textContent = memo; }
   else { G('pMemoBlock').style.display='none'; }
@@ -444,7 +442,7 @@ G('consentForm').addEventListener('submit', async (e) => {
     bride: outcallOn ? (oc.brideName + ' ' + oc.bridePhone) : '',
     wedding: outcallOn ? (oc.wedDate + ' ' + oc.wedTime) : '',
     referrer: referrer ? (referrer + (referrerPhone ? ' ' + referrerPhone : '')) : '',
-    venue: outcallOn ? (oc.venue + (oc.venueAddr ? ' · ' + oc.venueAddr : '')) : ''
+    venue: outcallOn ? oc.venue : ''
   };
   // 전송이 끝나지 않으면 15초 뒤 자동 중단 (멈춘 채로 '제출 중...' 방지)
   const ctrl = new AbortController();
