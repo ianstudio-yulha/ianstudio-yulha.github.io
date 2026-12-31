@@ -145,6 +145,9 @@ def build_checks(idx):
         check(LOCAL, "review.html 존재", False)
     if con:
         check(BOTH, "예약카드 제출 타임아웃 가드(15초)", 'Promise.race' in con and 'AbortController' in con)
+        check(BOTH, "예약카드 가족촬영 게시 동의 문형 유지",
+              '가족촬영은' in con and '사진 온라인 게시 동의가 필수예요' in con)
+        check(BOTH, "예약카드 예식장 주소 입력란 없음", 'venueAddr' not in con and '예식장 주소' not in con)
         check(BOTH, "수정 복귀 시 제출버튼 복구", "sb.disabled = false" in con)
         check(BOTH, "예약카드 가족촬영 안내", '가족촬영 무료' in con)
         check(BOTH, "예약카드 가족촬영 신청 체크박스", 'id="c_family"' in con)
