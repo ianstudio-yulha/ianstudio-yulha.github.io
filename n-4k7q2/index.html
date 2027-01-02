@@ -60,20 +60,6 @@
   <p id="gerr"></p>
 </div>
 
-<script>
-  var KEY='kgy2027', CODE='0510';
-  function openDoc(){
-    var v=(document.getElementById('code').value||'').trim();
-    if(v===CODE){ try{localStorage.setItem(KEY,CODE)}catch(e){} document.getElementById('gate').style.display='none';
-                  document.querySelector('.wrap').style.display='block'; }
-    else { document.getElementById('gerr').textContent='코드가 맞지 않아요'; }
-  }
-  (function(){
-    try{ if(localStorage.getItem(KEY)===CODE){ document.getElementById('gate').style.display='none';
-         document.querySelector('.wrap').style.display='block'; } }catch(e){}
-    document.getElementById('code').addEventListener('keydown',function(e){ if(e.key==='Enter') openDoc(); });
-  })();
-</script>
 
 <div class="wrap" style="display:none">
 
@@ -173,5 +159,19 @@
 </footer>
 
 </div>
+<script>
+  var KEY='kgy2027', CODE='0510';
+  function openDoc(){
+    var v=(document.getElementById('code').value||'').trim();
+    if(v===CODE){ try{localStorage.setItem(KEY,CODE)}catch(e){} document.getElementById('gate').style.display='none';
+                  document.querySelector('.wrap').style.display='block'; }
+    else { document.getElementById('gerr').textContent='코드가 맞지 않아요'; }
+  }
+  (function(){
+    try{ if(localStorage.getItem(KEY)===CODE){ document.getElementById('gate').style.display='none';
+         document.querySelector('.wrap').style.display='block'; } }catch(e){}
+    document.getElementById('code').addEventListener('keydown',function(e){ if(e.key==='Enter') openDoc(); });
+  })();
+</script>
 </body>
 </html>
